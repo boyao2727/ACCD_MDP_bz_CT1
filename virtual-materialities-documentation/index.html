@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>virtual materialities: documentation</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #faf9f7;
+      color: #191919;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    main {
+      --gap: clamp(12px, 1.45vw, 24px);
+      width: 92%;
+      max-width: 1650px;
+      margin: 0 auto;
+      padding-block: clamp(24px, 3vw, 52px);
+    }
+    h1 {
+      margin: 0 0 clamp(20px, 2.6vw, 42px) -.035em;
+      font-size: clamp(32px, 4.2vw, 68px);
+      font-weight: 500;
+      line-height: 1.07;
+      letter-spacing: -.047em;
+      text-wrap: balance;
+    }
+    .gallery, article, .process {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--gap);
+    }
+    a { display: block; cursor: zoom-in; }
+    :focus-visible { outline: 3px solid #2257c8; outline-offset: 4px; }
+    img, video { display: block; width: 100%; height: auto; }
+    video { aspect-ratio: 4 / 3; background: #edeae4; }
+    article + article { margin-top: clamp(20px, 2.8vw, 48px); }
+    .process {
+      grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+      align-items: start;
+    }
+    figure { margin: 0; min-width: 0; }
+    .film { grid-column: 2; grid-row: 1 / 3; }
+    figcaption {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: .85em;
+      margin-top: .7em;
+      font-size: clamp(14px, 1.08vw, 18px);
+      line-height: 1.45;
+      letter-spacing: -.008em;
+      text-wrap: pretty;
+    }
+    figcaption span {
+      font-size: .84em;
+      line-height: 1.74;
+      color: #66645f;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .02em;
+    }
+    figcaption p { margin: 0; max-width: 78ch; }
+    @media (max-width: 990px) {
+      .process { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
+      .film { grid-column: 1 / -1; grid-row: auto; }
+    }
+    @media (max-width: 680px) {
+      h1 { font-size: clamp(29px, 7.5vw, 39px); }
+      .process { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+      figcaption { font-size: 15px; }
+    }
+    @media print {
+      main { width: 100%; padding: 0; }
+      a, figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>virtual materialities: documentation</h1>
+    <div class="gallery">
+      <a href="images/M_01_LapisGold.webp" target="_blank" rel="noopener">
+        <img src="images/M_01_LapisGold.webp" width="1996" height="1740" alt="Lapis Gold preview and complete node graph in the Unreal Material Editor." fetchpriority="high">
+      </a>
+      <a href="images/M_02_CeladonScales.webp" target="_blank" rel="noopener">
+        <img src="images/M_02_CeladonScales.webp" width="1996" height="1740" alt="Celadon Scales preview and complete node graph in the Unreal Material Editor." loading="lazy">
+      </a>
+      <a href="images/M_03_CoralTerrazzo.webp" target="_blank" rel="noopener">
+        <img src="images/M_03_CoralTerrazzo.webp" width="1996" height="1740" alt="Coral Terrazzo preview and complete node graph in the Unreal Material Editor." loading="lazy">
+      </a>
+      <a href="images/M_04_HoneyOak.webp" target="_blank" rel="noopener">
+        <img src="images/M_04_HoneyOak.webp" width="1996" height="1740" alt="Honey Oak preview and complete node graph in the Unreal Material Editor." loading="lazy">
+      </a>
+      <a href="images/M_05_OrchidTwill.webp" target="_blank" rel="noopener">
+        <img src="images/M_05_OrchidTwill.webp" width="1996" height="1740" alt="Orchid Twill preview and complete node graph in the Unreal Material Editor." loading="lazy">
+      </a>
+
+      <article id="jade-stream" aria-label="M_06_JadeStream">
+        <a href="images/M_06_JadeStream.webp" target="_blank" rel="noopener">
+          <img src="images/M_06_JadeStream.webp" width="1996" height="1768" alt="Jade Stream in Unreal Engine. The full material graph includes separate controls for drift, crossing waves and ripple distortion." loading="lazy">
+        </a>
+        <div class="process">
+          <figure>
+            <a href="images/M_06_JadeStream-tint.webp" target="_blank" rel="noopener">
+              <img src="images/M_06_JadeStream-tint.webp" width="1152" height="864" alt="A smooth translucent green sphere with the plinth visible through its lower edge." loading="lazy">
+            </a>
+            <figcaption><span>01</span><p>Jade Stream starts with a single translucent green. A Fresnel mask raises opacity from 0.36 near the center to 0.72 at the rim.</p></figcaption>
+          </figure>
+          <figure>
+            <a href="images/M_06_JadeStream-ripples.webp" target="_blank" rel="noopener">
+              <img src="images/M_06_JadeStream-ripples.webp" width="1152" height="864" alt="Pale streaks break up the deeper green as two scales of ripples catch the light." loading="lazy">
+            </a>
+            <figcaption><span>02</span><p>The same water texture repeats at 1× and 2×. The red and green channels tilt the surface normals. Blue blends Deep Jade and Pale Current to draw bright lines across the water.</p></figcaption>
+          </figure>
+          <figure class="film">
+            <video width="1152" height="864" autoplay loop muted playsinline controls preload="auto"
+              poster="images/M_06_JadeStream-poster.webp" src="video/M_06_JadeStream.mp4"
+              aria-label="Jade Stream. Ripples stretch and gather across the translucent sphere." aria-describedby="jade-motion"></video>
+            <figcaption id="jade-motion"><span>03</span><p>Flow Speed moves the layers in different directions. Eddy Warp bends the finer ripples along the main current. Both are set to 0.3 here. A separate set of crossing waves lifts the mesh and stretches the texture. With Surge Speed at 1, the surface still swells when Flow Speed drops to zero. Wave Size controls the scale at 60 cm and Wave Height sets the lift at 2.15 cm.</p></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article id="liquid-mercury" aria-label="M_07_LiquidMercury">
+        <a href="images/M_07_LiquidMercury.webp" target="_blank" rel="noopener">
+          <img src="images/M_07_LiquidMercury.webp" width="1996" height="1560" alt="Liquid Mercury in Unreal Engine. The full material graph shows how wave height, normals and reflected light connect to the output." loading="lazy">
+        </a>
+        <div class="process">
+          <figure>
+            <a href="images/M_07_LiquidMercury-mirror.webp" target="_blank" rel="noopener">
+              <img src="images/M_07_LiquidMercury-mirror.webp" width="1152" height="864" alt="A smooth silver sphere mirrors the gallery lights and floor." loading="lazy">
+            </a>
+            <figcaption><span>01</span><p>Liquid Mercury starts as a fully opaque silver sphere. Metallic at 1 and Roughness at 0.071 keep the reflected gallery lights sharp enough to track as the surface bends.</p></figcaption>
+          </figure>
+          <figure>
+            <a href="images/M_07_LiquidMercury-waves.webp" target="_blank" rel="noopener">
+              <img src="images/M_07_LiquidMercury-waves.webp" width="1152" height="864" alt="Broad folds bend the reflected floor and soften the outline of the sphere." loading="lazy">
+            </a>
+            <figcaption><span>02</span><p>Four broad waves meet in a 3D field centered on the sphere. Their combined height moves each vertex along its normal. Wave Size is 46 cm and Amplitude is 4.45 cm.</p></figcaption>
+          </figure>
+          <figure class="film">
+            <video width="1152" height="864" autoplay loop muted playsinline controls preload="auto"
+              poster="images/M_07_LiquidMercury-poster.webp" src="video/M_07_LiquidMercury.mp4"
+              aria-label="Liquid Mercury. Silver folds ripple as bands of reflected light travel across the surface." aria-describedby="mercury-motion"></video>
+            <figcaption id="mercury-motion"><span>03</span><p>With Flow Speed at 0.91, Swirl bends the broad waves and two shorter ripples break up the long reflections. The slope of those same waves sets the surface normals, so the highlights follow the changing silhouette. Studio Fill at 0.265 adds soft strips of light across the darker folds.</p></figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
